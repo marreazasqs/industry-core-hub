@@ -59,6 +59,7 @@ import { partDiscoveryFeature } from './industry-core-kit/part-discovery/routes'
 import { partnerManagementFeature } from './business-partner-kit/partner-management/routes';
 import { serializedPartsFeature } from './industry-core-kit/serialized-parts/routes';
 import { passportConsumptionFeature } from './eco-pass-kit/passport-consumption/routes';
+import { pcfFeature } from './pcf/main-view/routes';
 import { passportProvisionFeature } from './eco-pass-kit/passport-provision/routes';
 import { certificateManagementFeature } from './ccm-kit/certificate-management/routes';
 
@@ -178,10 +179,20 @@ export const kits: KitFeature[] = [
     id: 'pcf',
     name: 'PCF KIT',
     description: 'Product Carbon Footprint calculation and lifecycle assessment tools.',
-    status: 'coming-soon',
+    status: 'available',
     icon: <EnergySavingsLeaf />,
     image: PcfKitImage,
-    features: [],
+    features: [
+      {
+        module: pcfFeature,
+        id: 'main-view',
+        name: 'Product Carbon Footprint',
+        description: 'Manage, calculate and exchange product carbon footprints across the supply chain.',
+        icon: <Badge />,
+        enabled: false,
+        default: false
+      }
+    ],
     domain: 'sustainability',
     version: '0.0.0',
     documentation: 'https://eclipse-tractusx.github.io/docs-kits/kits/product-carbon-footprint-exchange-kit/adoption-view'
